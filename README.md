@@ -6,20 +6,7 @@ Reproducible monthly forecasting with **ARIMA, SARIMA, seasonal naïve baseline,
 
 ## System Architecture
 
-```mermaid
-flowchart TD
-  N1["`**Organize the monthly passenger counts in time**
-order The project reserves actual 1960 counts for forecast comparison.`"]
-  N2["`**Select SARIMA with expanding-window validation**
-Four pre-1960 folds compare candidate forecasts using mean RMSE.`"]
-  N3["`**Evaluate the 1960 forecasts**
-The project compares the tuned model against documented baselines and checks residual autocorrelation.`"]
-  N4["`**Refit and project the following year**
-The selected model uses observations through December 1960 to forecast 1961 with model-based intervals.`"]
-  N1 --> N2
-  N2 --> N3
-  N3 --> N4
-```
+![Airline Passenger Time Series Forecasting system architecture](docs/readme-system-architecture.svg)
 
 Four expanding-window folds select the SARIMA configuration using pre-1960 data. The 1960 comparison includes seasonal naïve, ARIMA, and the original SARIMA specification. The holdout was viewed during early experimentation. The final refit uses all observed months to forecast 1961.
 
