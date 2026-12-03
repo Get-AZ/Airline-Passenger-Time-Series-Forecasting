@@ -8,27 +8,27 @@ Reproducible monthly forecasting with **ARIMA, SARIMA, seasonal naïve baseline,
 
 ```mermaid
 flowchart TD
-  N1["Monthly passenger series"]
-  N2["Pre-1960 data"]
-  N3["Expanding-window validation"]
-  N4["Candidate selection"]
-  N5["1960 holdout"]
-  N6["Holdout comparison"]
-  N7["Residual diagnostics"]
-  N8["Refit on full series"]
-  N9["1961 forecast"]
+  N1["Monthly airline passenger counts from 1949 through 1960"]
+  N2["Reserve 1960 for final comparison"]
+  N3["Evaluate candidate models on pre-1960 expanding windows"]
+  N4["Select the SARIMA candidate by mean validation RMSE"]
+  N5["Compare 1960 forecasts against actual counts and baselines"]
+  N6["Review forecast errors and residual autocorrelation"]
+  N7["Hold back the actual 1960 counts"]
+  N8["Refit the selected model on all observations through 1960"]
+  N9["Forecast 1961 with model-based prediction intervals"]
   N1 --> N2
   N2 --> N3
   N3 --> N4
-  N1 --> N5
+  N4 --> N5
   N5 --> N6
-  N4 --> N6
-  N6 --> N7
+  N2 --> N7
+  N7 --> N5
   N4 --> N8
   N8 --> N9
 ```
 
-Rolling validation selects the SARIMA candidate. Holdout evaluation compares it with the documented baselines.
+Four expanding-window folds select the SARIMA configuration using pre-1960 data. The 1960 comparison includes seasonal naïve, ARIMA, and the original SARIMA specification. The holdout was viewed during early experimentation. The final refit uses all observed months to forecast 1961.
 
 ## Dataset
 [Airline Passengers CSV](https://raw.githubusercontent.com/jbrownlee/Datasets/master/airline-passengers.csv), 144 monthly observations from January 1949 to December 1960; counts in thousands.
